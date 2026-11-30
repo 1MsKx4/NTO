@@ -1551,7 +1551,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -400}
+  m_AnchoredPosition: {x: 0, y: -435}
   m_SizeDelta: {x: 380, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2129630399
@@ -1755,7 +1755,7 @@ MonoBehaviour:
   greaterButton: {fileID: 497011758}
   nextRoundButton: {fileID: 2129630399}
   skipButton: {fileID: 174000072}
-  teaButton: {fileID: 174000032}
+  cup: {fileID: 189000001}
   bluffButton: {fileID: 174000042}
   stakes:
   - {fileID: 174000002}
@@ -1774,7 +1774,6 @@ MonoBehaviour:
   - {fileID: 178000017}
   - {fileID: 178000027}
   nextLabel: {fileID: 977927237}
-  teaLabel: {fileID: 174000037}
   sleeve: {fileID: 174000050}
   effect: {fileID: 183000000}
   music: {fileID: 186000110}
@@ -2541,8 +2540,9 @@ GameObject:
   - component: {fileID: 174000034}
   - component: {fileID: 174000033}
   - component: {fileID: 174000032}
+  - component: {fileID: 189000001}
   m_Layer: 5
-  m_Name: Tea
+  m_Name: Tea Cup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2565,8 +2565,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 750, y: -285}
-  m_SizeDelta: {x: 300, y: 66}
+  m_AnchoredPosition: {x: 720, y: -240}
+  m_SizeDelta: {x: 250, y: 250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &174000032
 MonoBehaviour:
@@ -2581,13 +2581,13 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   m_Navigation:
-    m_Mode: 3
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 1.2, g: 1.15, b: 1, a: 1}
@@ -2612,9 +2612,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 175000001}
-        m_TargetAssemblyTypeName: RoundController, Assembly-CSharp
-        m_MethodName: Tea
+      - m_Target: {fileID: 189000001}
+        m_TargetAssemblyTypeName: TeaCup, Assembly-CSharp
+        m_MethodName: Use
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2633,7 +2633,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 174000030}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name:
   m_EditorClassIdentifier:
   m_Material: {fileID: 0}
@@ -2644,16 +2644,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6a1786e9ca494ef1a349e7a8a4867f84, type: 3}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_Texture: {fileID: 2800000, guid: 0df1b127a7822d34a91cb047d2d7199f, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!222 &174000034
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2673,8 +2670,9 @@ GameObject:
   - component: {fileID: 174000036}
   - component: {fileID: 174000038}
   - component: {fileID: 174000037}
+  - component: {fileID: 189000002}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: Cup Hint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2694,10 +2692,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 174000031}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 100}
+  m_SizeDelta: {x: 330, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &174000037
 MonoBehaviour:
@@ -2713,7 +2711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   m_Material: {fileID: 0}
   m_Color: {r: 0.96, g: 0.90, b: 0.75, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2721,18 +2719,18 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 08165612cb8441dfb03dd5f97ff1f040, type: 3}
-    m_FontSize: 29
+    m_FontSize: 24
     m_FontStyle: 0
     m_BestFit: 1
     m_MinSize: 20
-    m_MaxSize: 30
+    m_MaxSize: 24
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Чашка чая"
+  m_Text: ""
 --- !u!222 &174000038
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4461,7 +4459,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8109120583444948096, guid: b5d4081443570aa4880b33988dd22d1c, type: 3}
+  m_Sprite: {fileID: 4746603987781570132, guid: 77b95dce0b4dbcf48a0e57c529c6494d, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6272,6 +6270,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 188000040}
   m_CullTransparentMesh: 1
+--- !u!114 &189000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174000030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41e33e8a3c3e4d9a8d94dd4042a68f41, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  game: {fileID: 175000001}
+  picture: {fileID: 174000033}
+  normal: {fileID: 2800000, guid: 0df1b127a7822d34a91cb047d2d7199f, type: 3}
+  highlighted: {fileID: 2800000, guid: ed25bc095c407ff4dbdc2b91108f655d, type: 3}
+  spilled: {fileID: 2800000, guid: 1e104d3710af1ff429e2bc84b4bdb96b, type: 3}
+  hint: {fileID: 174000037}
+  hintSeconds: 1.5
+--- !u!114 &189000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174000035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_EffectColor: {r: 0.04, g: 0.03, b: 0.02, a: 1}
+  m_EffectDistance: {x: 1.5, y: -1.5}
+  m_UseGraphicAlpha: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

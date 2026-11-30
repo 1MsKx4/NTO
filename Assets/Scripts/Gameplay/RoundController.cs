@@ -79,7 +79,8 @@ public class RoundController : MonoBehaviour
         state.teaUsed = cheats.teaUsed;
         state.allIn = match.Gold < 15000;
         state.canGuess = phase == RoundPhase.Prediction && stake > 0 && !cheats.holding;
-        state.canTea = !cheats.teaUsed && stake > 0;
+        state.canTea = !cheats.teaUsed && stake > 0 &&
+            (phase == RoundPhase.Prediction || phase == RoundPhase.ThreeCards);
         state.canBluff = state.canGuess && !cheats.bluffUsed;
         state.canSkip = phase == RoundPhase.Prediction && !cheats.skipUsed && match.Gold >= 30000 &&
             !cheats.roundCheated && !cheats.holding;

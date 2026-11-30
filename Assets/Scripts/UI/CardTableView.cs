@@ -8,10 +8,11 @@ public class CardTableView : MonoBehaviour
     public Image suspicionFill;
     public GameObject suspicionBar;
     public Button lessButton, equalButton, greaterButton, nextRoundButton, skipButton;
-    public Button teaButton, bluffButton;
+    public Button bluffButton;
+    public TeaCup cup;
     public Button[] stakes, tableCards;
     public Text[] stakeLabels, cardLabels;
-    public Text nextLabel, teaLabel;
+    public Text nextLabel;
     public GameObject sleeve;
     public GameObject background, newspaperScreen;
     public GameObject[] panels;
@@ -29,6 +30,7 @@ public class CardTableView : MonoBehaviour
     public void Show(TableState state)
     {
         data = state;
+        cup.Show(data);
         opponent.Show(data);
         effect.act = data.act;
         music.act = data.act;
@@ -103,8 +105,6 @@ public class CardTableView : MonoBehaviour
             }
         }
 
-        teaButton.gameObject.SetActive(prediction || data.phase == RoundPhase.ThreeCards);
-        teaButton.interactable = data.canTea;
         bluffButton.gameObject.SetActive(prediction);
         bluffButton.interactable = data.canBluff;
         skipButton.gameObject.SetActive(prediction);
@@ -163,15 +163,7 @@ public class CardTableView : MonoBehaviour
     public void ShowRisk(float suspicion, float teaLeft, bool teaUsed)
     {
         suspicionText.text = $"Подозрение: {suspicion:0}%";
-        teaLabel.text = "Чашка чая";
-        if (teaLeft > 0)
-        {
-            teaLabel.text = $"Отвернулся: {teaLeft:0.0} с";
-        }
-        else if (teaUsed)
-        {
-            teaLabel.text = "Чашка потрачена";
-        }
+        cup.ShowRisk(teaLeft, teaUsed);
         suspicionFill.rectTransform.anchorMax = new Vector2(suspicion / 100f, 1);
         suspicionFill.color = Color.Lerp(new Color(0.79f, 0.65f, 0.36f), Color.red, suspicion / 100f);
     }
