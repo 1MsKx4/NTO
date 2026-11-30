@@ -34,6 +34,10 @@ public class CardTableView : MonoBehaviour
         opponent.Show(data);
         effect.act = data.act;
         music.act = data.act;
+        if (data.phase == RoundPhase.Newspaper)
+        {
+            music.act = 0;
+        }
         playing = data.phase != RoundPhase.Newspaper;
         foreach (GameObject panel in panels)
         {

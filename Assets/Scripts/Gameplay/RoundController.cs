@@ -185,6 +185,10 @@ public class RoundController : MonoBehaviour
 
     public void Newspaper()
     {
+        if (phase == RoundPhase.Ending)
+        {
+            view.music.RestartMusic();
+        }
         phase = RoundPhase.Newspaper;
         message = "Газета: «Граф желает играть»";
         RefreshView();

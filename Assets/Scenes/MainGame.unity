@@ -4970,12 +4970,17 @@ MonoBehaviour:
   - {fileID: 2800000, guid: b91d6c331d1c4740844925655e4d948b, type: 3}
   filterStrength: 1
   saturationOnly: 0
+  brightness:
+  - 1
+  - 0.88
+  - 0.72
+  - 0.55
   finalColor: {r: 0.85, g: 0.65, b: 1, a: 1}
   strength: 1
   speed: 0.7
   wave: 0.009
   colorShift: 0.0015
-  vignette: 0.3
+  vignette: 0.5
 --- !u!1 &185000000
 GameObject:
   m_ObjectHideFlags: 0

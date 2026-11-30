@@ -9,6 +9,15 @@ public class GameMusic : MonoBehaviour
     private int currentTrack = -1, neededTrack;
     private float trackTime;
 
+    public void RestartMusic()
+    {
+        musicSource.Stop();
+        musicSource.time = 0;
+        currentTrack = -1;
+        trackTime = 0;
+        act = 0;
+    }
+
     private void Update()
     {
         if (musicEnabled)

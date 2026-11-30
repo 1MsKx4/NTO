@@ -18,6 +18,7 @@ Shader "NTO/FinalPostProcess"
             #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
 
             float _NTOFinalStrength;
+            float _NTOBrightness;
             float4 _NTOFinalTint;
             float4 _NTOFinalSettings;
             TEXTURE2D(_NTOFilter);
@@ -78,7 +79,7 @@ Shader "NTO/FinalPostProcess"
                 color.rgb = lerp(color.rgb, color.rgb * _NTOFinalTint.rgb, strength);
                 float2 edge = (input.texcoord - 0.5) * 2.0;
                 float vignette = saturate(dot(edge, edge) * 0.5);
-                color.rgb *= 1.0 - vignette * _NTOFinalSettings.w * strength;
+                color.rgb *= _NTOBrightness * (1.0 - vignette * _NTOFinalSettings.w);
                 return color;
             }
             ENDHLSL

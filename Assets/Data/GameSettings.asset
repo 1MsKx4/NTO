@@ -36,7 +36,7 @@ MonoBehaviour:
       rounds: 2
       gold: 80000
       extraSuspicion: 10
-      hasPortrait: 0
+      hasPortrait: 1
       withCard: {fileID: 2800000, guid: d8e740c994a9b9a4186b1a246813441b, type: 3}
       withoutCard: {fileID: 2800000, guid: 37a29b34e3684014f82508461b783f89, type: 3}
     - guestName: "\u0420\u0430\u0441\u0441\u0435\u044F\u043D\u043D\u044B\u0439"
